@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DERECHOS DE AUTOR</title>
+    <link rel="icon" href="img/logotiporestaurant.png" type="image/png">
+    <link rel="stylesheet" href="css/stylesx.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .texto-legal {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid #d4af37;
+        }
+        .texto-legal h1 { text-align: center; color: #d4af37; text-transform: uppercase; margin-bottom: 40px; }
+        .texto-legal p, .texto-legal li { line-height: 1.6; color: #555; margin-bottom: 15px; }
+        .texto-legal ul { padding-left: 20px; margin-bottom: 20px;}
+
+        body.dark .texto-legal { background: #1e1e1e; }
+        body.dark .texto-legal p, body.dark .texto-legal li { color: #ccc; }
+    </style>
+</head>
+
+<body>
+    
+    <header class="encabezado">
+        <div class="logotipo">
+            <img src="img/logotiporestaurant.png" alt="logotipo" width="80" />
+            <h1>RESTAURANT FUSIÓN</h1>
+        </div>
+        <nav class="nav">
+            <a href="Inicio.html">Inicio</a>
+            <a href="catalogo.html">Menú</a>
+            <a href="reservas.html">Reservas</a>
+            <a href="soporte.html">Consultas</a>
+            <a href="ubicacion.html">Ubicación</a>
+        </nav>
+        <button id="modoOscuroToggle" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">🌙</button>
+    </header>
+
+    <main>
+        <section class="texto-legal">
+            <h1><i class="fas fa-copyright"></i> Derechos de Autor</h1>
+            
+            <p>Todo el contenido relacionado con el Restaurante Fusión, incluyendo pero no limitado a:</p>
+            
+            <ul>
+                <li>Nombre comercial, logotipo e identidad visual.</li>
+                <li>Fotografías, videos y material gráfico utilizado en cartas, menús digitales y redes sociales.</li>
+                <li>Textos descriptivos de platos, políticas, términos y condiciones.</li>
+                <li>Diseños de menús, presentaciones de marca y material promocional.</li>
+            </ul>
+
+            <p><strong>Son propiedad exclusiva de Restaurante Fusión</strong> y están protegidos por la legislación vigente en materia de propiedad intelectual y derechos de autor.</p>
+
+            <p>Queda estrictamente prohibida la reproducción, distribución, comunicación pública, modificación o cualquier otro uso no autorizado de dicho contenido, ya sea con fines comerciales o personales, sin el consentimiento expreso y por escrito de Restaurante Fusión.</p>
+
+            <p style="color: #d4af37; font-weight: bold; margin-top: 30px; text-align: center;">
+                El incumplimiento de estas disposiciones podrá dar lugar a acciones legales.
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div><p>RESTAURANT FUSION © 2025</p></div>
+    <div>
+      <a href="politicas.html">Políticas</a>
+      <a href="terminosycondiciones.html">Términos y Condiciones</a>
+      <a href="derechosdeautor.html">Derechos de Autor</a>
+    </div>
+
+    <div class="redes">
+      <a href="https://facebook.com" target="_blank"><img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook" width="25"></a>
+      <a href="https://youtube.com" target="_blank"><img src="https://www.svgrepo.com/show/475700/youtube-color.svg" alt="YouTube" width="25"></a>
+      <a href="https://instagram.com" target="_blank"><img src="https://www.svgrepo.com/show/452229/instagram-1.svg" alt="Instagram" width="25"></a>
+      <a href="https://tiktok.com" target="_blank"><img src="https://www.svgrepo.com/show/303260/tiktok-logo-logo.svg" alt="TikTok" width="25"></a>
+    </div>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById("modoOscuroToggle");
+        toggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+        });
+    </script>
+</body>
+</html>

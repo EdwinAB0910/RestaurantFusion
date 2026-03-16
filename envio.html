@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESTAURANT FUSIÓN - ENVÍO</title>
+    <link rel="icon" href="img/logotiporestaurant.png" type="image/png" type="image/x-icon">
+  <link rel="stylesheet" href="css/stylesx.css">
+
+<body>
+
+    <header class="encabezado">
+        <div class="logotipo">
+            <img src="img/logotiporestaurant.png" alt="logotipo" width="80" />
+            <h1>RESTAURANT FUSIÓN</h1>
+        </div>
+        <nav class="nav">
+            <a href="Inicio.html">Inicio</a>
+            <a href="catalogo.html">Menú</a>
+            <a href="reservas.html">Reservas</a>
+            <a href="soporte.html">Consultas</a>
+            <a href="ubicacion.html">Ubicación</a>
+        </nav>
+        <button id="modoOscuroToggle">🌙</button>
+    </header>
+
+    <main>
+        <h2>Datos de Envío</h2>
+        <form id="envioForm">
+            <label>Dirección de entrega:</label>
+            <input type="text" required>
+
+            <label>Ciudad:</label>
+            <input type="text" required>
+
+            <label>Teléfono de contacto:</label>
+            <input type="tel" required>
+
+            <label>Horario preferido:</label>
+            <select>
+                <option>Mañana (8:00 - 12:00)</option>
+                <option>Tarde (12:00 - 18:00)</option>
+                <option>Noche (18:00 - 22:00)</option>
+            </select>
+
+            <button type="submit"> >>Siguiente >> </button>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <img src="img/logotiporestaurant.png" alt="logotipo" width="300" />
+            <p>RESTAURANT FUSION</p>
+        </div>
+        <div>
+            <a href="politicas.html">Políticas</a>
+            <a href="terminosycondiciones.html">Términos y Condiciones</a>
+            <a href="derechosdeautor.html">Derechos de Autor</a>
+        </div>
+        <div class="redes">
+            <a href="https://facebook.com"><img src="https://www.svgrepo.com/show/475647/facebook-color.svg"
+                    width="25"></a>
+            <a href="https://youtube.com"><img src="https://www.svgrepo.com/show/475700/youtube-color.svg"
+                    width="25"></a>
+            <a href="https://instagram.com"><img src="https://www.svgrepo.com/show/452229/instagram-1.svg"
+                    width="25"></a>
+            <a href="https://tiktok.com"><img src="https://www.svgrepo.com/show/303260/tiktok-logo-logo.svg"
+                    width="25"></a>
+        </div>
+    </footer>
+
+    <script>
+        // 🌙 Modo oscuro
+        const toggle = document.getElementById("modoOscuroToggle");
+        toggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+        });
+        // === PEDIDO ===
+        const pedidoForm = document.getElementById('pedidoForm');
+        if (pedidoForm) {
+            pedidoForm.addEventListener('submit', e => {
+                e.preventDefault();
+                const pedido = {
+                    nombre: pedidoForm.querySelector('input[type="text"]').value,
+                    platillo: pedidoForm.querySelector('select').value,
+                    cantidad: pedidoForm.querySelector('input[type="number"]').value,
+                    instrucciones: pedidoForm.querySelector('textarea').value
+                };
+                localStorage.setItem('pedido', JSON.stringify(pedido));
+                window.location.href = "envio.html";
+            });
+        }
+
+        // === ENVÍO ===
+        const envioForm = document.getElementById('envioForm');
+        if (envioForm) {
+            envioForm.addEventListener('submit', e => {
+                e.preventDefault();
+                const envio = {
+                    direccion: envioForm.querySelectorAll('input')[0].value,
+                    ciudad: envioForm.querySelectorAll('input')[1].value,
+                    telefono: envioForm.querySelectorAll('input')[2].value,
+                    horario: envioForm.querySelector('select').value
+                };
+                localStorage.setItem('envio', JSON.stringify(envio));
+                window.location.href = "pago.html";
+            });
+        }
+
+        // === PAGO ===
+        const pagoForm = document.getElementById('pagoForm');
+        if (pagoForm) {
+            pagoForm.addEventListener('submit', e => {
+                e.preventDefault();
+
+                // Obtener datos previos
+                const pedido = JSON.parse(localStorage.getItem('pedido') || "{}");
+                const envio = JSON.parse(localStorage.getItem('envio') || "{}");
+
+                // Mostrar notificación emergente
+                mostrarNotificacion(`
+      <h3>✅ Pedido confirmado</h3>
+      <p><strong>${pedido.nombre}</strong>, tu pedido de <b>${pedido.cantidad}x ${pedido.platillo}</b> será enviado a:</p>
+      <p>${envio.direccion}, ${envio.ciudad}</p>
+      <p>Horario preferido: ${envio.horario}</p>
+    `);
+
+                // Limpiar almacenamiento después de mostrar
+                localStorage.clear();
+
+                // Redirigir al inicio después de 6 segundos
+                setTimeout(() => window.location.href = "Inicio.html", 6000);
+            });
+        }
+
+        // === FUNCIÓN DE NOTIFICACIÓN ===
+        function mostrarNotificacion(htmlMensaje) {
+            // Crear fondo oscuro
+            const fondo = document.createElement('div');
+            fondo.style.position = 'fixed';
+            fondo.style.top = '0';
+            fondo.style.left = '0';
+            fondo.style.width = '100%';
+            fondo.style.height = '100%';
+            fondo.style.background = 'rgba(0,0,0,0.6)';
+            fondo.style.display = 'flex';
+            fondo.style.justifyContent = 'center';
+            fondo.style.alignItems = 'center';
+            fondo.style.zIndex = '9999';
+            fondo.style.animation = 'fadeIn 0.3s';
+
+            // Crear caja de alerta
+            const alerta = document.createElement('div');
+            alerta.style.background = 'white';
+            alerta.style.color = '#2c1a0f';
+            alerta.style.padding = '25px 35px';
+            alerta.style.borderRadius = '10px';
+            alerta.style.textAlign = 'center';
+            alerta.style.maxWidth = '400px';
+            alerta.style.boxShadow = '0 0 15px rgba(0,0,0,0.4)';
+            alerta.style.animation = 'popIn 0.4s';
+            alerta.innerHTML = htmlMensaje + `<br><button id="cerrarNotif">Cerrar</button>`;
+
+            // Estilo del botón
+            const estiloBoton = alerta.querySelector('#cerrarNotif');
+            estiloBoton.style.marginTop = '15px';
+            estiloBoton.style.background = '#c48a4a';
+            estiloBoton.style.color = 'white';
+            estiloBoton.style.border = 'none';
+            estiloBoton.style.padding = '10px 20px';
+            estiloBoton.style.borderRadius = '5px';
+            estiloBoton.style.cursor = 'pointer';
+            estiloBoton.style.fontWeight = 'bold';
+            estiloBoton.addEventListener('click', () => fondo.remove());
+
+            fondo.appendChild(alerta);
+            document.body.appendChild(fondo);
+        }
+
+        // Animaciones CSS desde JS
+        const estiloAnim = document.createElement('style');
+        estiloAnim.innerHTML = `
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+@keyframes popIn {
+  from {transform: scale(0.8); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}`;
+        document.head.appendChild(estiloAnim);
+    </script>
+</body>
+
+</html>

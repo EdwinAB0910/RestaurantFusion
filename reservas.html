@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESTAURANT FUSIÓN - RESERVAS</title>
+    <link rel="icon" href="img/logotiporestaurant.png" type="image/png">
+    
+    <!-- CSS UNIFICADO -->
+    <link rel="stylesheet" href="css/stylesx.css">
+    <!-- ALERTAS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    
+    <!-- ENCABEZADO CORREGIDO (Igual al Inicio) -->
+    <header class="encabezado">
+        <div class="logotipo">
+            <img src="img/logotiporestaurant.png" alt="logotipo" width="80" />
+            <h1>RESTAURANT FUSIÓN</h1>
+        </div>
+        <nav class="nav">
+            <a href="Inicio.html">Inicio</a>
+            <a href="catalogo.html">Menú</a>
+            <a href="reservas.html">Reservas</a>
+            <a href="soporte.html">Consultas</a>
+            <a href="ubicacion.html">Ubicación</a>
+        </nav>
+        <button id="modoOscuroToggle" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">🌙</button>
+    </header>
+
+    <main>
+        <section>
+            <h2 style="text-align: center; text-transform: uppercase; margin-top: 40px;">Reserva tu Mesa</h2>
+            
+            <!-- FORMULARIO DE RESERVA -->
+            <form id="formReserva">
+                <div>
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" name="nombre" required autocomplete="off">
+                </div>
+                
+                <div>
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email" required autocomplete="off">
+                </div>
+                
+                <div>
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" required autocomplete="off">
+                </div>
+                
+                <div>
+                    <label for="fecha">Fecha de reserva:</label>
+                    <input type="date" id="fecha" name="fecha" required autocomplete="off">
+                </div>
+                
+                <div>
+                    <label for="hora">Hora de reserva:</label>
+                    <input type="time" id="hora" name="hora" required autocomplete="off">
+                </div>
+                
+                <div>
+                    <label for="personas">Número de personas:</label>
+                    <select id="personas" name="personas" required autocomplete="off">
+                        <option value="">Seleccione...</option>
+                        <option value="1">1 persona</option>
+                        <option value="2">2 personas</option>
+                        <option value="3">3 personas</option>
+                        <option value="4">4 personas</option>
+                        <option value="5">5 personas</option>
+                        <option value="6">6 o más personas</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="comentarios">Comentarios adicionales:</label>
+                    <textarea id="comentarios" name="comentarios" rows="4" autocomplete="off"></textarea>
+                </div>
+                
+                <button type="button" onclick="validar()">Reservar Mesa</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div><p>RESTAURANT FUSION © 2025</p></div>
+    <div>
+      <a href="politicas.html">Políticas</a>
+      <a href="terminosycondiciones.html">Términos y Condiciones</a>
+      <a href="derechosdeautor.html">Derechos de Autor</a>
+    </div>
+
+    <div class="redes">
+      <a href="https://facebook.com" target="_blank"><img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook" width="25"></a>
+      <a href="https://youtube.com" target="_blank"><img src="https://www.svgrepo.com/show/475700/youtube-color.svg" alt="YouTube" width="25"></a>
+      <a href="https://instagram.com" target="_blank"><img src="https://www.svgrepo.com/show/452229/instagram-1.svg" alt="Instagram" width="25"></a>
+      <a href="https://tiktok.com" target="_blank"><img src="https://www.svgrepo.com/show/303260/tiktok-logo-logo.svg" alt="TikTok" width="25"></a>
+    </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Modo Oscuro
+        const toggle = document.getElementById("modoOscuroToggle");
+        toggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+        });
+    </script>
+    <script src="JavaScript/Reservas.js"></script>
+</body>
+</html>

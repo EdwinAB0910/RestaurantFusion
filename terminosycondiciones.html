@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TÉRMINOS Y CONDICIONES</title>
+    <link rel="icon" href="img/logotiporestaurant.png" type="image/png">
+    <link rel="stylesheet" href="css/stylesx.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Reutilizamos el estilo de la tarjeta de texto */
+        .texto-legal {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid #d4af37;
+        }
+        .texto-legal h2 { color: #1a1a1a; margin-top: 30px; font-size: 1.4rem; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .texto-legal h1 { text-align: center; color: #d4af37; text-transform: uppercase; margin-bottom: 40px; }
+        .texto-legal p, .texto-legal li { line-height: 1.6; color: #555; margin-bottom: 10px; }
+        .texto-legal ul { padding-left: 20px; }
+
+        body.dark .texto-legal { background: #1e1e1e; }
+        body.dark .texto-legal h2 { color: #d4af37; border-color: #333; }
+        body.dark .texto-legal p, body.dark .texto-legal li { color: #ccc; }
+    </style>
+</head>
+
+<body>
+    
+    <header class="encabezado">
+        <div class="logotipo">
+            <img src="img/logotiporestaurant.png" alt="logotipo" width="80" />
+            <h1>RESTAURANT FUSIÓN</h1>
+        </div>
+        <nav class="nav">
+            <a href="Inicio.html">Inicio</a>
+            <a href="catalogo.html">Menú</a>
+            <a href="reservas.html">Reservas</a>
+            <a href="soporte.html">Consultas</a>
+            <a href="ubicacion.html">Ubicación</a>
+        </nav>
+        <button id="modoOscuroToggle" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">🌙</button>
+    </header>
+
+    <main>
+        <section class="texto-legal">
+            <h1>Términos y Condiciones</h1>
+            
+            <p>Los presentes Términos y Condiciones regulan el uso de los servicios y las instalaciones del Restaurante Fusión.</p>
+
+            <h2>1. Reservas y Pedidos</h2>
+            <ul>
+                <li>Las reservas deberán realizarse con anticipación a través de los canales oficiales.</li>
+                <li>El restaurante se reserva el derecho de cancelar la reserva en caso de no recibir confirmación.</li>
+                <li>Los pedidos a domicilio están sujetos a disponibilidad de productos y cobertura.</li>
+            </ul>
+
+            <h2>2. Consumo y Pagos</h2>
+            <ul>
+                <li>Los clientes que presten servicios o adquieran alimentos deberán informar al personal antes de realizar el pedido sobre alergias.</li>
+                <li>El establecimiento no se hace responsable por reacciones adversas si no se brindó la información previamente.</li>
+            </ul>
+
+            <h2>3. Reclamos y Devoluciones</h2>
+            <ul>
+                <li>El cliente tiene derecho a presentar quejas o reclamos a través del Libro de Reclamaciones (físico o virtual).</li>
+                <li>Las devoluciones solo procederán en caso de incumplimiento en la calidad del producto.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div><p>RESTAURANT FUSION © 2025</p></div>
+    <div>
+      <a href="politicas.html">Políticas</a>
+      <a href="terminosycondiciones.html">Términos y Condiciones</a>
+      <a href="derechosdeautor.html">Derechos de Autor</a>
+    </div>
+
+    <div class="redes">
+      <a href="https://facebook.com" target="_blank"><img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook" width="25"></a>
+      <a href="https://youtube.com" target="_blank"><img src="https://www.svgrepo.com/show/475700/youtube-color.svg" alt="YouTube" width="25"></a>
+      <a href="https://instagram.com" target="_blank"><img src="https://www.svgrepo.com/show/452229/instagram-1.svg" alt="Instagram" width="25"></a>
+      <a href="https://tiktok.com" target="_blank"><img src="https://www.svgrepo.com/show/303260/tiktok-logo-logo.svg" alt="TikTok" width="25"></a>
+    </div>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById("modoOscuroToggle");
+        toggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+        });
+    </script>
+</body>
+</html>

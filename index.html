@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESTAURANT FUSIÓN - BIENVENIDOS</title>
+  <link rel="icon" href="img/logotiporestaurant.png" type="image/png" />
+
+  <link rel="stylesheet" href="css/stylesx.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Banner Principal (Hero) */
+    .imagencentral {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1470&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      height: 60vh;
+      /* Altura del banner */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .imagencentral h2 {
+      font-size: 3rem;
+      color: #d4af37;
+      /* Dorado */
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      margin: 0;
+    }
+
+    /* Sección Nosotros (Grid de Tarjetas) */
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card-info {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+      border-bottom: 4px solid #d4af37;
+    }
+
+    .card-info:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-info i {
+      font-size: 3rem;
+      color: #d4af37;
+      margin-bottom: 15px;
+    }
+
+    .card-info h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #1a1a1a;
+    }
+
+    /* --- CARRUSEL INFINITO --- */
+    .slider {
+      width: 100%;
+      height: 250px;
+      position: relative;
+      overflow: hidden;
+      margin: 40px 0;
+      background: white;
+    }
+
+    .slide-track {
+      display: flex;
+      width: calc(250px * 14);
+      animation: scroll 30s linear infinite;
+    }
+
+    .slide {
+      width: 250px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(calc(-250px * 7));
+      }
+    }
+
+    /* Botones Centrados */
+    .boton-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .boton {
+      display: inline-block;
+      background-color: #1a1a1a;
+      color: #d4af37;
+      padding: 15px 30px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: 0.3s;
+      border: 1px solid #d4af37;
+    }
+
+    .boton:hover {
+      background-color: #d4af37;
+      color: white;
+    }
+
+    /* Reseñas */
+    .reseñas {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .reseña {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid #d4af37;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Modo Oscuro específico para Inicio */
+    body.dark .card-info,
+    body.dark .reseña,
+    body.dark .slider {
+      background-color: #1e1e1e;
+      color: #fff;
+    }
+
+    body.dark .card-info h2 {
+      color: #d4af37;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <div class="logotipo">
+      <img src="img/logotiporestaurant.png" alt="Logotipo" width="80" />
+      <h1>RESTAURANT FUSIÓN</h1>
+    </div>
+
+    <nav class="nav">
+      <a href="Inicio.html">Inicio</a>
+      <a href="catalogo.html">Menú</a>
+      <a href="reservas.html">Reservas</a>
+      <a href="soporte.html">Consultas</a>
+      <a href="ubicacion.html">Ubicación</a>
+    </nav>
+
+    <button id="modoOscuroToggle">🌙</button>
+  </header>
+
+  <main>
+
+    <section class="imagencentral">
+      <div class="imagencentraltexto">
+        <h2>Sabores que inspiran,<br>momentos que perduran</h2>
+      </div>
+    </section>
+
+    <section class="menu">
+      <h2 style="text-align: center;">Platos Destacados</h2>
+
+      <div class="slider">
+        <div class="slide-track">
+
+          <!-- GRUPO 1 -->
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1611250188496-e966043a0629?q=80&w=1450&auto=format&fit=crop"
+              alt="Hamburguesa"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1398&auto=format&fit=crop"
+              alt="Pizza"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1563897539633-7374c276c212?q=80&w=1346&auto=format&fit=crop"
+              alt="Ensalada"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=1469&auto=format&fit=crop"
+              alt="Postre"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1535400255456-984241443b29?q=80&w=1470&auto=format&fit=crop"
+              alt="Desayuno"></div>
+          <div class="slide"><img
+              src="https://comedera.com/wp-content/uploads/sites/9/2022/02/arroz-chaufa-de-mariscos.jpg?w=4096"
+              alt="Carne"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?q=80&w=1470&auto=format&fit=crop"
+              alt="Steak"></div>
+
+          <!-- GRUPO 2 -->
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1611250188496-e966043a0629?q=80&w=1450&auto=format&fit=crop"
+              alt="Hamburguesa"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1398&auto=format&fit=crop"
+              alt="Pizza"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1563897539633-7374c276c212?q=80&w=1346&auto=format&fit=crop"
+              alt="Ensalada"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=1469&auto=format&fit=crop"
+              alt="Postre"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1535400255456-984241443b29?q=80&w=1470&auto=format&fit=crop"
+              alt="Desayuno"></div>
+          <div class="slide"><img
+              src="https://comedera.com/wp-content/uploads/sites/9/2022/02/arroz-chaufa-de-mariscos.jpg?w=4096"
+              alt="Carne"></div>
+          <div class="slide"><img
+              src="https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?q=80&w=1470&auto=format&fit=crop"
+              alt="Steak"></div>
+
+          alt="Steak">
+        </div>
+
+      </div>
+      </div>
+
+      <div class="boton-container">
+        <a href="catalogo.html" class="boton">Ver menú completo</a>
+      </div>
+    </section>
+
+    <section class="nosotros-grid">
+
+      <article class="card-info">
+        <i class="fas fa-utensils"></i>
+        <h2>Sobre Nosotros</h2>
+        <p>Combinamos ingredientes frescos con técnicas culinarias excepcionales para deleitar tu paladar.</p>
+      </article>
+
+      <article class="card-info">
+        <i class="fas fa-history"></i>
+        <h2>Historia</h2>
+        <p>Hace tres años abrimos nuestras puertas con el sueño de fusionar lo mejor de dos mundos.</p>
+      </article>
+
+      <article class="card-info">
+        <i class="fas fa-bullseye"></i>
+        <h2>Misión</h2>
+        <p>Brindar una experiencia gastronómica única que despierte todos tus sentidos.</p>
+      </article>
+
+      <article class="card-info">
+        <i class="fas fa-eye"></i>
+        <h2>Visión</h2>
+        <p>Ser reconocidos como el mejor restaurante de fusión a nivel nacional.</p>
+      </article>
+
+    </section>
+
+    <section class="reseñas">
+      <h2>Lo que dicen nuestros clientes</h2>
+
+      <div id="listaReseñas">
+        <div class="reseña">
+          <p>"Excelente atención y la comida deliciosa. Volveré pronto."</p>
+          <h4>– Daniela Ramos <span style="color:#d4af37">★★★★★</span></h4>
+        </div>
+
+        <div class="reseña">
+          <p>"El ambiente es muy acogedor y el servicio rápido."</p>
+          <h4>– Luis Paredes <span style="color:#d4af37">★★★★☆</span></h4>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h3>Deja tu reseña</h3>
+        <form id="formReserva" style="margin: 0 auto;">
+          <div>
+            <input type="text" id="nombreReseña" placeholder="Tu nombre" required autocomplete="off">
+          </div>
+          <div>
+            <textarea id="comentarioReseña" placeholder="Escribe tu experiencia..." rows="3" required></textarea>
+          </div>
+          <button type="submit" id="btnEnviarReseña">Publicar Comentario</button>
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <p>RESTAURANT FUSION © 2025</p>
+    </div>
+    <div>
+      <a href="politicas.html">Políticas</a>
+      <a href="terminosycondiciones.html">Términos y Condiciones</a>
+      <a href="derechosdeautor.html">Derechos de Autor</a>
+    </div>
+
+    <div class="redes">
+      <a href="https://facebook.com" target="_blank"><img src="https://www.svgrepo.com/show/475647/facebook-color.svg"
+          alt="Facebook" width="25"></a>
+      <a href="https://youtube.com" target="_blank"><img src="https://www.svgrepo.com/show/475700/youtube-color.svg"
+          alt="YouTube" width="25"></a>
+      <a href="https://instagram.com" target="_blank"><img src="https://www.svgrepo.com/show/452229/instagram-1.svg"
+          alt="Instagram" width="25"></a>
+      <a href="https://tiktok.com" target="_blank"><img src="https://www.svgrepo.com/show/303260/tiktok-logo-logo.svg"
+          alt="TikTok" width="25"></a>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    // MODO OSCURO
+    const toggle = document.getElementById("modoOscuroToggle");
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+      });
+    }
+
+    // LÓGICA DE RESEÑAS
+    const formReseña = document.getElementById("formReserva"); 
+    const listaReseñas = document.getElementById("listaReseñas"); 
+
+    if (formReseña) {
+      formReseña.addEventListener("submit", function (e) {
+        e.preventDefault(); 
+
+        // A. Capturar datos
+        const nombre = document.getElementById("nombreReseña").value.trim();
+        const comentario = document.getElementById("comentarioReseña").value.trim();
+
+        if (!nombre || !comentario) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Faltan datos',
+            text: 'Por favor completa ambos campos.',
+            confirmButtonColor: '#d4af37'
+          });
+          return;
+        }
+
+        // B. Preparar envío
+        const datos = new FormData();
+        datos.append("nombre", nombre);
+        datos.append("comentario", comentario);
+
+        // C. Enviar al servidor (PHP) con "Modo Detective"
+        fetch("resena.php", {
+          method: "POST",
+          body: datos
+        })
+          .then(async res => {
+            // Leemos texto primero para ver si es HTML (Error) o JSON (Éxito)
+            const texto = await res.text();
+            try {
+                const data = JSON.parse(texto);
+                if(data.status === 'error') throw new Error(data.message);
+                return data;
+            } catch (err) {
+                // Si falla el parseo, es porque PHP mandó HTML sucio
+                console.error("Respuesta cruda PHP:", texto);
+                const msgLimpio = texto.replace(/<[^>]*>?/gm, ''); 
+                throw new Error(msgLimpio || err.message);
+            }
+          })
+          .then(data => {
+              // ÉXITO
+              Swal.fire({
+                icon: 'success',
+                title: '¡Gracias!',
+                text: 'Tu comentario ha sido guardado.',
+                confirmButtonColor: '#d4af37',
+                timer: 2000
+              });
+
+              // Mostrar visualmente sin recargar
+              const nueva = document.createElement("div");
+              nueva.classList.add("reseña");
+              nueva.innerHTML = `<p>"${comentario}"</p><h4>– ${nombre} <span style="color:#d4af37">★★★★★</span></h4>`;
+              if (listaReseñas) listaReseñas.appendChild(nueva);
+
+              formReseña.reset(); 
+          })
+          .catch(err => {
+            // ERROR REAL VISIBLE
+            console.error(err);
+            Swal.fire({ 
+                icon: 'error', 
+                title: 'Error', 
+                html: `No se pudo guardar la reseña.<br><br><small style="color:red">${err.message}</small>`
+            });
+          });
+      });
+    }
+  </script>
+
+</body>
+
+</html>

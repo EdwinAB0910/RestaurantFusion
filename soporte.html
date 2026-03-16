@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESTAURANT FUSIÓN - SOPORTE</title>
+    <link rel="icon" href="img/logotiporestaurant.png" type="image/png">
+    <link rel="stylesheet" href="css/stylesx.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <div class="logotipo">
+            <img src="img/logotiporestaurant.png" alt="logotipo" width="80" />
+            <h1>RESTAURANT FUSIÓN</h1>
+        </div>
+        <nav class="nav">
+            <a href="Inicio.html">Inicio</a>
+            <a href="catalogo.html">Menú</a>
+            <a href="reservas.html">Reservas</a>
+            <a href="soporte.html">Consultas</a>
+            <a href="ubicacion.html">Ubicación</a>
+        </nav>
+        <button id="modoOscuroToggle"
+            style="background:none; border:none; font-size:1.5rem; cursor:pointer;">🌙</button>
+    </header>
+
+    <main>
+        <h2 style="text-align: center; margin-top: 40px;">Centro de Ayuda</h2>
+        <p style="text-align: center; color: #666; max-width: 600px; margin: 0 auto 40px auto;">
+            ¿Tienes algún problema con tu pedido o alguna sugerencia? Estamos aquí para escucharte.
+        </p>
+
+        <section
+            style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 1000px; margin: 0 auto;">
+
+            <div
+                style="background: white; padding: 30px; border-radius: 10px; text-align: center; flex: 1; min-width: 250px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-bottom: 4px solid #d4af37;">
+                <i class="fas fa-phone-volume" style="font-size: 2.5rem; color: #d4af37; margin-bottom: 15px;"></i>
+                <h3 style="margin: 10px 0;">Llámanos</h3>
+                <p>(064) 456-7890</p>
+                <small style="color: #888;">Lunes a Domingo: 8:00 - 22:00</small>
+            </div>
+
+            <div
+                style="background: white; padding: 30px; border-radius: 10px; text-align: center; flex: 1; min-width: 250px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-bottom: 4px solid #d4af37;">
+                <i class="fas fa-envelope-open-text"
+                    style="font-size: 2.5rem; color: #d4af37; margin-bottom: 15px;"></i>
+                <h3 style="margin: 10px 0;">Escríbenos</h3>
+                <p>soporte@sabores.com</p>
+                <small style="color: #888;">Respondemos en menos de 24h</small>
+            </div>
+
+        </section>
+
+        <h2 style="text-align: center; margin-top: 50px;">Envíanos un mensaje directo</h2>
+
+        <form id="formReserva" style="margin-top: 20px;">
+            <div>
+                <label>Tu Nombre:</label>
+                <input type="text" id="nombreContacto" name="nombre" required>
+            </div>
+            <div>
+                <label>Correo de contacto:</label>
+                <input type="email" id="emailContacto" name="email" required>
+            </div>
+            <div>
+                <label>¿En qué podemos ayudarte?</label>
+                <select id="asuntoContacto" name="asunto">
+                    <option>Problema con un pedido</option>
+                    <option>Sugerencia</option>
+                    <option>Reclamo</option>
+                    <option>Felicitación</option>
+                </select>
+            </div>
+            <div>
+                <label>Mensaje:</label>
+                <textarea id="mensajeContacto" name="mensaje" rows="4" required></textarea>
+            </div>
+            <button type="submit">Enviar Mensaje</button>
+        </form>
+
+    </main>
+
+    <footer class="footer">
+        <div>
+            <p>RESTAURANT FUSION © 2025</p>
+        </div>
+        <div>
+            <a href="politicas.html">Políticas</a>
+            <a href="terminosycondiciones.html">Términos y Condiciones</a>
+            <a href="derechosdeautor.html">Derechos de Autor</a>
+        </div>
+        <div class="redes">
+            <a href="https://facebook.com"><img src="https://www.svgrepo.com/show/475647/facebook-color.svg"
+                    width="25"></a>
+            <a href="https://youtube.com"><img src="https://www.svgrepo.com/show/475700/youtube-color.svg"
+                    width="25"></a>
+            <a href="https://instagram.com"><img src="https://www.svgrepo.com/show/452229/instagram-1.svg"
+                    width="25"></a>
+            <a href="https://tiktok.com"><img src="https://www.svgrepo.com/show/303260/tiktok-logo-logo.svg"
+                    width="25"></a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // 1. Modo Oscuro
+        const toggle = document.getElementById("modoOscuroToggle");
+        if (toggle) {
+            toggle.addEventListener("click", () => {
+                document.body.classList.toggle("dark");
+                toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+            });
+        }
+
+        // 2. LÓGICA DE CONTACTO
+        const formContacto = document.getElementById('formReserva');
+
+        if (formContacto) {
+            formContacto.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Recoger datos
+                const datos = new FormData(formContacto);
+
+                // Enviar a PHP
+                fetch("consulta.php", {
+                    method: "POST",
+                    body: datos
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.status === "success") {
+                            Swal.fire({
+                                icon: 'success',
+                                title: '¡Enviado!',
+                                text: 'Hemos recibido tu mensaje. Te responderemos pronto.',
+                                confirmButtonColor: '#d4af37'
+                            });
+                            formContacto.reset(); // Limpiar formulario
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: data.message
+                            });
+                        }
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error de Red',
+                            text: 'No se pudo conectar con el servidor.'
+                        });
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Haz tu pedido de delivery en Restaurant Fusión: selecciona platos, calcula el total y genera tu boleta en PDF." />
+  <meta name="keywords" content="restaurante, fusión, delivery, pedidos, boleta, PDF" />
+  <title>RESTAURANT FUSIÓN - Delivery</title>
+  <link rel="shortcut icon" href="img/logotiporestaurant.png" type="image/x-icon" />
+  <link rel="stylesheet" href="css/stylesx.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <div class="logotipo">
+      <img src="img/logotiporestaurant.png" alt="Logotipo de Restaurant Fusión" width="100" />
+      <h1>RESTAURANT FUSIÓN</h1>
+    </div>
+
+    <nav class="nav">
+      <a href="Inicio.html">Inicio</a>
+      <a href="catalogo.html">Menú</a>
+      <a href="reservas.html">Reservas</a>
+      <a href="soporte.html">Consultas</a>
+      <a href="ubicacion.html">Ubicación</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="delivery-system">
+      <h2>Haz tu Pedido de Delivery</h2> 
+      <div id="menu-platos">
+        <h3>Menú Disponible</h3>
+        <div id="platos-lista"></div>
+      </div>
+      <div id="carrito">
+        <h3>Tu Pedido</h3>
+        <ul id="carrito-lista"></ul>
+        <p>Total (con IGV): S/ <span id="total">0.00</span></p>
+        <button id="generar-pdf">Generar Boleta PDF</button>
+        <button id="limpiar-carrito">Limpiar Carrito</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <img src="img/logotiporestaurant.png" alt="Logotipo de Restaurant Fusión">
+      <p>RESTAURANT FUSION</p>
+    </div>
+
+    <div>
+      <a href="politicas.html">Políticas</a>
+      <a href="terminosycondiciones.html">Términos y Condiciones</a>
+      <a href="derechosdeautor.html">Derechos de Autor</a>
+    </div>
+
+    <div class="redes">
+      <a href="https://facebook.com" target="_blank"><img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook" width="25"></a>
+      <a href="https://youtube.com" target="_blank"><img src="https://www.svgrepo.com/show/475700/youtube-color.svg" alt="YouTube" width="25"></a>
+      <a href="https://instagram.com" target="_blank"><img src="https://www.svgrepo.com/show/452229/instagram-1.svg" alt="Instagram" width="25"></a>
+      <a href="https://tiktok.com" target="_blank"><img src="https://www.svgrepo.com/show/303260/tiktok-logo-logo.svg" alt="TikTok" width="25"></a>
+    </div>
+  </footer>
+
+  <script src="JavaScript/Delivery.js"></script>  
+
+</body>
+</html>

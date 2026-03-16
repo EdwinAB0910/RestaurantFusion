@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESTAURANT FUSIÓN - MENÚ & PEDIDOS</title>
+  <link rel="icon" href="img/logotiporestaurant.png" type="image/png" />
+  
+  <!-- 1. TU CSS PRINCIPAL -->
+  <link rel="stylesheet" href="css/stylesx.css">
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+      /* Ajuste para que las secciones se vean bien dentro del sistema de delivery */
+      .seccion-titulo {
+          font-size: 1.5rem;
+          color: #d4af37;
+          border-bottom: 1px solid #eee;
+          padding-bottom: 10px;
+          margin-top: 30px;
+          margin-bottom: 20px;
+          text-transform: uppercase;
+      }
+      
+      /* Grid interno para cada sección */
+      .menu-grid-internal {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 20px;
+      }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="encabezado">
+    <div class="logotipo">
+      <img src="img/logotiporestaurant.png" alt="Logotipo" width="80" />
+      <h1>RESTAURANT FUSIÓN</h1>
+    </div>
+    <nav class="nav">
+      <a href="Inicio.html">Inicio</a>
+      <a href="catalogo.html">Menú</a>
+      <a href="reservas.html">Reservas</a>
+      <a href="soporte.html">Consultas</a>
+      <a href="ubicacion.html">Ubicación</a>
+    </nav>
+    <button id="modoOscuroToggle" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">🌙</button>
+  </header>
+
+  <main>
+    <!-- Título -->
+    <div style="text-align: center; margin-top: 40px;">
+        <h2 style="text-transform: uppercase; color: #1a1a1a; border-bottom: 2px solid #d4af37; display: inline-block; padding-bottom: 10px;">
+            Realiza tu Pedido
+        </h2>
+    </div>
+
+    <!-- SISTEMA DE DELIVERY -->
+    <section id="delivery-system">
+      
+      <!-- COLUMNA IZQUIERDA: MENÚ VISUAL (Ahora separado) -->
+      <div id="menu-platos">
+        
+        <!-- Sección Entradas -->
+        <h3 class="seccion-titulo"><i class="fas fa-star"></i> Entradas</h3>
+        <div id="lista-entradas" class="menu-grid-internal"></div>
+
+        <!-- Sección Platos de Fondo -->
+        <h3 class="seccion-titulo"><i class="fas fa-utensils"></i> Platos de Fondo</h3>
+        <div id="lista-fondos" class="menu-grid-internal"></div>
+
+      </div>
+
+      <!-- COLUMNA DERECHA: CARRITO FIJO -->
+      <div id="carrito">
+        <h3><i class="fas fa-shopping-cart"></i> Tu Pedido</h3>
+        
+        <div id="carrito-vacio-msg" style="text-align: center; color: #888; padding: 20px; font-style: italic;">
+            Tu carrito está vacío
+        </div>
+
+        <ul id="carrito-lista"></ul>
+        
+        <div style="margin-top: 20px; border-top: 2px solid #eee; padding-top: 15px;">
+            <div style="display: flex; justify-content: space-between;">
+                <span>Subtotal:</span>
+                <span id="subtotal">S/ 0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: #888; font-size: 0.9rem;">
+                <span>IGV (18%):</span>
+                <span id="igv">S/ 0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 1.3rem;">
+                <strong>TOTAL:</strong>
+                <span id="total">S/ 0.00</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button id="generar-pdf" style="width: 100%; background-color: #1a1a1a; color: #d4af37; border: 1px solid #d4af37;">
+                <i class="fas fa-file-pdf"></i> Descargar Boleta
+            </button>
+            
+            <a href="envio.html" style="text-decoration: none;">
+                <button style="width: 100%; margin-top: 10px; background-color: #d4af37; color: white; border: none;">
+                    <i class="fas fa-motorcycle"></i> Ir a Pagar
+                </button>
+            </a>
+
+            <button id="limpiar-carrito" style="width: 100%; margin-top: 10px; background-color: transparent; color: #555; border: 1px solid #ccc;">
+                <i class="fas fa-trash"></i> Vaciar
+            </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div><p>RESTAURANT FUSION © 2025</p></div>
+    <div>
+      <a href="politicas.html">Políticas</a>
+      <a href="terminosycondiciones.html">Términos y Condiciones</a>
+      <a href="derechosdeautor.html">Derechos de Autor</a>
+    </div>
+
+    <div class="redes">
+      <a href="https://facebook.com" target="_blank"><img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook" width="25"></a>
+      <a href="https://youtube.com" target="_blank"><img src="https://www.svgrepo.com/show/475700/youtube-color.svg" alt="YouTube" width="25"></a>
+      <a href="https://instagram.com" target="_blank"><img src="https://www.svgrepo.com/show/452229/instagram-1.svg" alt="Instagram" width="25"></a>
+      <a href="https://tiktok.com" target="_blank"><img src="https://www.svgrepo.com/show/303260/tiktok-logo-logo.svg" alt="TikTok" width="25"></a>
+    </div>
+  </footer>
+
+  <!-- LÓGICA DEL CARRITO -->
+  <script>
+    // MODO OSCURO
+    const toggle = document.getElementById("modoOscuroToggle");
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    // === DATOS DEL MENÚ CLASIFICADOS ===
+    // Agregué la propiedad "categoria" para separarlos
+    const platos = [
+      // ENTRADAS
+      { id: 0, categoria: "entrada", nombre: "Wonton Tacos", precio: 18.90, img: "https://images.unsplash.com/photo-1611250188496-e966043a0629?q=80&w=1450&auto=format&fit=crop" },
+      { id: 1, categoria: "entrada", nombre: "Mini Bao Burgers", precio: 22.50, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1398&auto=format&fit=crop" },
+      { id: 2, categoria: "entrada", nombre: "Cucumber Bites", precio: 17.00, img: "https://images.unsplash.com/photo-1563897539633-7374c276c212?q=80&w=1346&auto=format&fit=crop" },
+      { id: 3, categoria: "entrada", nombre: "Spring Rolls", precio: 19.50, img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=1469&auto=format&fit=crop" },
+      
+      // PLATOS DE FONDO
+      { id: 4, categoria: "fondo", nombre: "Ceviche Nikkei", precio: 35.00, img: "https://images.unsplash.com/photo-1535400255456-984241443b29?q=80&w=1470&auto=format&fit=crop" },
+      { id: 5, categoria: "fondo", nombre: "Arroz Chaufa", precio: 32.00, img: "https://comedera.com/wp-content/uploads/sites/9/2022/02/arroz-chaufa-de-mariscos.jpg?w=4096" },
+      { id: 6, categoria: "fondo", nombre: "Pollo Chijaukay", precio: 29.90, img: "https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?q=80&w=1470&auto=format&fit=crop" },
+      { id: 7, categoria: "fondo", nombre: "Ramen Burger", precio: 28.50, img: "https://upload.wikimedia.org/wikipedia/commons/7/79/Ramen_Burger.jpg" },
+      { id: 8, categoria: "fondo", nombre: "Tikka Masala Pizza", precio: 33.00, img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1381&auto=format&fit=crop" },
+      { id: 9, categoria: "fondo", nombre: "Lomo Saltado Thai", precio: 34.00, img: "https://images.unsplash.com/photo-1536932533250-b74a306043a3?q=80&w=1470&auto=format&fit=crop" },
+      { id: 10, categoria: "fondo", nombre: "Tacos Tempura", precio: 27.90, img: "https://images.squarespace-cdn.com/content/v1/5cec993c5da9b40001d9f068/1562631324592-NB4CTMYWUBCH4WI2ADT0/tempura-fish-taco.jpg?format=1000w" },
+      { id: 11, categoria: "fondo", nombre: "Poke Criollo", precio: 32.00, img: "https://fitnfreshpr.com/data/meals/319.jpg?md=0b2b3f49e5b04838b1e67b1d20b9ee14" },
+      { id: 12, categoria: "fondo", nombre: "Causa de Sushi", precio: 29.50, img: "https://media-cdn.tripadvisor.com/media/photo-s/1d/9e/93/40/sushi-causa.jpg" }
+    ];
+
+    const IVA = 0.18;
+
+    // Elementos del DOM
+    const listaEntradas = document.getElementById('lista-entradas');
+    const listaFondos = document.getElementById('lista-fondos');
+    
+    const carritoLista = document.getElementById('carrito-lista');
+    const carritoVacioMsg = document.getElementById('carrito-vacio-msg');
+    const totalSpan = document.getElementById('total');
+    const subtotalSpan = document.getElementById('subtotal');
+    const igvSpan = document.getElementById('igv');
+    const generarPdfBtn = document.getElementById('generar-pdf');
+    const limpiarCarritoBtn = document.getElementById('limpiar-carrito');
+
+    // Cargar carrito
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+    // === RENDERIZAR MENÚ DIVIDIDO ===
+    function renderizarPlatos() {
+      // Limpiamos contenedores
+      listaEntradas.innerHTML = '';
+      listaFondos.innerHTML = '';
+
+      platos.forEach((plato) => {
+        // Creamos la tarjeta
+        const div = document.createElement('div');
+        div.classList.add('plato-card');
+        div.innerHTML = `
+          <img src="${plato.img}" alt="${plato.nombre}">
+          <div class="plato-info">
+            <h4>${plato.nombre}</h4>
+            <div class="precio">S/ ${plato.precio.toFixed(2)}</div>
+            <div class="plato-controls">
+                <input type="number" min="1" value="1" id="cantidad-${plato.id}">
+                <button onclick="agregarAlCarrito(${plato.id})"><i class="fas fa-plus"></i> Agregar</button>
+            </div>
+          </div>
+        `;
+
+        // Decidimos dónde ponerla según su categoría
+        if(plato.categoria === 'entrada') {
+            listaEntradas.appendChild(div);
+        } else {
+            listaFondos.appendChild(div);
+        }
+      });
+    }
+
+    // === AGREGAR AL CARRITO ===
+    window.agregarAlCarrito = function(id) {
+      const cantidadInput = document.getElementById(`cantidad-${id}`);
+      const cantidad = parseInt(cantidadInput.value) || 1;
+      
+      // Buscar el plato por ID
+      const plato = platos.find(p => p.id === id);
+      const itemExistente = carrito.find(item => item.id === id);
+
+      if (itemExistente) {
+        itemExistente.cantidad += cantidad;
+      } else {
+        carrito.push({ ...plato, cantidad });
+      }
+
+      guardarCarrito();
+      renderizarCarrito();
+      
+      // Efecto Visual en el botón
+      const btn = cantidadInput.nextElementSibling;
+      const textoOriginal = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i>';
+      btn.style.backgroundColor = '#28a745';
+      btn.style.borderColor = '#28a745';
+      btn.style.color = 'white';
+      setTimeout(() => {
+          btn.innerHTML = textoOriginal;
+          btn.style.backgroundColor = '';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+      }, 1000);
+    };
+
+    // === RENDERIZAR CARRITO ===
+    function renderizarCarrito() {
+      carritoLista.innerHTML = '';
+      let subtotalGeneral = 0;
+
+      if (carrito.length === 0) {
+          carritoVacioMsg.style.display = 'block';
+      } else {
+          carritoVacioMsg.style.display = 'none';
+      }
+
+      carrito.forEach((item, index) => {
+        const li = document.createElement('li');
+        const subtotal = item.precio * item.cantidad;
+        subtotalGeneral += subtotal;
+
+        li.innerHTML = `
+          <div>
+            <strong>${item.nombre}</strong><br>
+            <small>x${item.cantidad} (S/ ${item.precio.toFixed(2)})</small>
+          </div>
+          <div style="display:flex; align-items:center;">
+            <span style="margin-right:10px;">S/ ${subtotal.toFixed(2)}</span>
+            <button class="btn-eliminar" onclick="eliminarDelCarrito(${index})"><i class="fas fa-times"></i></button>
+          </div>
+        `;
+        carritoLista.appendChild(li);
+      });
+      const subtotal2=subtotalGeneral;
+      const igvTotal = subtotalGeneral*IVA;;
+      const subtotalsinIGV = subtotal2 - igvTotal;
+
+      subtotalSpan.textContent = `S/ ${subtotalsinIGV.toFixed(2)}`;
+      igvSpan.textContent = `S/ ${igvTotal.toFixed(2)}`;
+      totalSpan.textContent = `S/ ${subtotal2.toFixed(2)}`;
+    }
+
+    window.eliminarDelCarrito = function(index) {
+      carrito.splice(index, 1);
+      guardarCarrito();
+      renderizarCarrito();
+    };
+
+    function guardarCarrito() {
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+    }
+
+    // === LIMPIAR CARRITO ===
+    limpiarCarritoBtn.addEventListener('click', () => {
+        if(carrito.length === 0) return;
+        
+        Swal.fire({
+            title: '¿Vaciar carrito?',
+            text: "Se borrarán tus pedidos.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d4af37',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Sí, vaciar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                carrito = [];
+                guardarCarrito();
+                renderizarCarrito();
+                Swal.fire('¡Vaciado!', '', 'success');
+            }
+        });
+    });
+
+    // === GENERAR PDF ===
+    generarPdfBtn.addEventListener('click', () => {
+      if (carrito.length === 0) {
+        Swal.fire({ icon: 'warning', title: 'Carrito vacío', text: 'Agrega platos primero.' });
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "mm", format: [80, 200] });
+
+      let y = 10;
+      doc.setFontSize(10);
+      doc.text("RESTAURANT FUSIÓN", 40, y, { align: "center" });
+      y += 5;
+      doc.setFontSize(8);
+      doc.text("RUC: 20123456789", 40, y, { align: "center" });
+      y += 5;
+      doc.text("Lima, Perú", 40, y, { align: "center" });
+      y += 10;
+
+      doc.text("------------------------------------------------", 40, y, { align: "center" });
+      y += 5;
+
+      let total = 0;
+      carrito.forEach(item => {
+          const sub = item.precio * item.cantidad;
+          total += sub;
+          doc.text(`${item.cantidad} x ${item.nombre}`, 5, y);
+          y += 4;
+          doc.text(`   S/ ${sub.toFixed(2)}`, 75, y, { align: "right" });
+          y += 5;
+      });
+
+      doc.text("------------------------------------------------", 40, y, { align: "center" });
+      y += 5;
+      
+      const totalIGV = total * IVA;
+      const totalFinal = total - totalIGV;
+
+      doc.setFont("helvetica", "bold");
+      doc.text(`SUBTOTAL: S/ ${totalFinal.toFixed(2)}`, 75, y, { align: "right" });
+      y += 5;
+      doc.text(`IGV (18%): S/ ${totalIGV.toFixed(2)}`, 75, y, { align: "right" });
+      y += 5;
+      doc.setFontSize(12);
+      doc.text(`TOTAL: S/ ${total.toFixed(2)}`, 75, y, { align: "right" });
+
+      y += 15;
+      doc.setFontSize(8);
+      doc.setFont("helvetica", "italic");
+      doc.text("¡Gracias por su preferencia!", 40, y, { align: "center" });
+
+      doc.save("Boleta_Fusion.pdf");
+      
+      Swal.fire({
+          icon: 'GRACIAS POR PREFERIRNOS-',
+          title: '¡Boleta descargada!',
+          text: 'Gracias por tu compra.',
+          confirmButtonColor: '#d4af37'
+      });
+    });
+
+    // Inicializar
+    renderizarPlatos();
+    renderizarCarrito();
+  </script>
+
+</body>
+</html>
